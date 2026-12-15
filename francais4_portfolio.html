@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francais 4</title>
+<style>
+:root{--navy:#24365b;--cream:#f8f5ed;--yellow:#f3cc65;--coral:#ef806b;--green:#b9d5c0;--purple:#cbc6e7;--ink:#1d2940}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif}
+header{background:var(--navy);color:white;min-height:68vh;padding:28px 8vw 45px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+nav{font:12px Arial;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between}
+.hero{position:relative;z-index:1;margin:70px 0 35px}.tag{font:12px Arial;letter-spacing:3px;color:var(--yellow);text-transform:uppercase}
+h1{font-size:clamp(70px,13vw,145px);font-weight:500;line-height:.85;letter-spacing:-6px;margin:22px 0}
+header p{font:17px/1.6 Arial;color:#e5e9f1;max-width:530px}
+.circle{position:absolute;width:390px;height:390px;border:1px solid #ffffff35;border-radius:50%;right:-70px;bottom:-130px}.circle:after{content:"";position:absolute;inset:90px;background:var(--coral);border-radius:50%}
+.scroll{font:11px Arial;letter-spacing:2px;color:var(--yellow)}
+main{max-width:1100px;margin:auto;padding:75px 6vw}
+.kicker{font:11px Arial;letter-spacing:3px;text-transform:uppercase;color:#778096}
+h2{font-size:clamp(34px,5vw,54px);font-weight:500;letter-spacing:-2px;margin:9px 0 15px}
+.lead{font:15px/1.6 Arial;color:#626b7b;max-width:560px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:35px}
+.card{border:0;text-align:left;padding:25px;min-height:195px;cursor:pointer;color:var(--ink);transition:.2s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #15223a20}
+.card:nth-child(1){background:var(--yellow)}.card:nth-child(2){background:var(--coral)}.card:nth-child(3){background:var(--green)}.card:nth-child(4){background:var(--purple)}.card:nth-child(5){background:#dce5ef;grid-column:1/-1}
+.number{font:11px Arial;letter-spacing:2px}.card h3{font-size:32px;font-weight:500;margin:35px 0 8px}.card p{font:14px/1.5 Arial;margin:0;max-width:390px}.arrow{position:absolute;right:22px;bottom:18px;font:26px Arial}
+.panel{display:none;background:white;margin-top:30px;padding:clamp(22px,5vw,48px);border-top:5px solid var(--yellow);box-shadow:0 15px 45px #17233b12}
+.panel.active{display:block;animation:show .25s ease}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.back{background:var(--navy);color:white;border:0;padding:12px 17px;cursor:pointer;font:12px Arial;letter-spacing:1px}
+.panel h2{margin-top:30px}.intro{font:15px/1.7 Arial;color:#626b7b;max-width:700px}
+.label{font:11px Arial;letter-spacing:2px;text-transform:uppercase;color:#778096;margin:30px 0 10px}
+.content{background:#f7f6f1;padding:22px;font:15px/1.7 Arial;white-space:normal}
+.content{border:2px solid #d9dce5;border-radius:16px;padding:20px 22px;margin-top:18px;background:#fff}\n.reflection{border:2px solid #d9dce5;border-radius:16px;padding:20px 22px;margin-top:18px;background:#f1f3f7;padding:20px 22px;background:#f1f3f7;font:15px/1.8 Arial}
+.reflection p{margin:0 0 7px}.reflection p:last-child{margin-bottom:0}
+.note{font:12px/1.6 Arial;color:#6d7482;margin-top:12px}
+a{color:#315b9a;overflow-wrap:anywhere}
+.pills span{display:inline-block;background:#f4eddb;border-radius:20px;padding:7px 11px;margin:3px;font:12px Arial}
+.slides{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.slide{background:#f1f3f7;padding:16px;font:14px/1.6 Arial}.slide b{font-size:11px;letter-spacing:1px;color:#778096}
+footer{background:var(--navy);color:white;padding:30px 7vw;font:12px Arial;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.card:nth-child(5){grid-column:auto}h1{letter-spacing:-4px}.circle{right:-260px}}
+</style>
+</head>
+<body>
+<header>
+<nav><span>Portfolio · Semestre 1</span><span>Francais 4</span></nav>
+<div class="hero"><h1>Francais<br>4<span style="color:var(--yellow)"></span></h1></div>
+<div class="circle"></div>
+</header>
+<main>
+<div id="home">
+<div class="kicker">Mon portfolio</div><h2>Clique sur...</h2>
+<div class="cards">
+<button class="card" onclick="openPart('writing')"><h3>Mon meilleur ecrit</h3><span class="arrow">↗</span></button>
+<button class="card" onclick="openPart('speaking')"><h3>Ma meilleure presentation</h3><span class="arrow">↗</span></button>
+<button class="card" onclick="openPart('growth')"><h3>Mes progress</h3><span class="arrow">↗</span></button>
+<button class="card" onclick="openPart('favorite')"><h3>Mon travail prefere</h3><span class="arrow">↗</span></button>
+<button class="card" onclick="openPart('article')"><h3>La nature en ville</h3><span class="arrow">↗</span></button>
+</div>
+</div>
+
+<section class="panel" id="writing">
+    <button class="back" onclick="goHome()">Retourne</button>
+    <div class="kicker" style="margin-top:30px"></div>
+    <h2>Mes progress</h2>
+
+    <!-- MY PARAGRAPH -->
+    <div class="content">
+        <p>L'art affecte moi parce qu'il fait moi content. Quand je vois le tableau ou une oeuvre. il inspire moi dessine un tableau. Por example, J'adore dessine anime et j'adore dessiner et ensuite je dessine dans mon temps. Quand je recherche le cartoon SpongeBob ou Mickey Mouse,<p>
+            je vois le oeuvre et je dessine peu de temps parce que J'ai regarde beaucoup de emmissons...
+        </p>
+    </div>
+
+    <!-- MY REFLECTION -->
+    <div class="reflection">
+        <p>C'etait mon meilleur texte parce que j'ai beaucoup ecrit. J'ai fait quelques errors, mais je suis les corrigees. J'ai aime l'unite sur l'art et mon projet d'art. J'ai ecrit sur que j'aime dessiner, pourquoi je dessine et quand je dessine. J'aime l'art, alors j'ai aime ecrire sur ce sujet. C'est pour ca que c'etait mon meilleur texte.</p>
+    </div>
+</section>
+
+<section class="panel" id="speaking">
+<button class="back" onclick="goHome()">Retourne</button>
+<div class="kicker" style="margin-top:30px"></div>
+<h2>Ma meilleure presentation</h2>
+<div class="content"><p>Bonjour. Fauvism etait pendant mille neuf cent cinq a mille neuf cent huit et c’est utilise beaucoup des couleurs. C’est Henri Matisse. Il est ne dans mille huit cent soixante neuf et dans Le Cateau Cambresis. Il etait peintre et sculpteur avec pinceaux et la peinture.</p>
+<p>Ce sont des œuvres. En premier tableau est Oliviers a Collioure. Il fait a dans mille neuf cent six et c’est dans la Collection pour Robert Lehman Collection.</p>
+<p>En autre tableau est Nature morte. Il fait a dans mille neuf cent cinq et c’est dans la Collection pour Jacques et Natasha Gelman Collection.</p>
+<p>Et le dernier tableau est Capucines avec la peinture Danse I. Il fait a dans mille neuf cent douze et c’est dans la Collection pour Bequest of Scofield Thayer.</p>
+<p>Pour le Critique, nous choisissons le tableau appelle Oliviers a Collioure. C’est un paysage. Je vois beaucoup de nature. C’est un peinture parce que Henri utilise la peinture et des pinceaux. Le style est un peu abstrait. La nature n&#x27;est pas tres realiste. Les couleurs sont differentes de la vie. Pour les couleurs, il y a beaucoup des couleurs comme le vert, le bleu, et l&#x27;orange. Il y a beaucoup de nature et les couleurs sont fortes. Je pense les couleurs sont beaucoup belles pour la peinture.</p>
+<p>Merci classe et c’est le peinture colin et moi designer.</p></div>
+<div class="reflection"><p><p></p><p></p>Mon Refleche: C'est ma meilleure presentation parce que j ai utilise le passe et le present correctement. Aussi, j ai utilise de bons langue de le unit sur l'art dans ma presentation. J'ai aime cette presentation parce que c'etait amusant et Colin etait un bon partenare. J'ai aime que nous avons choisi le fauvisme et que nous avons aussi dessine nous propre oeuvre d'art. Meme il y avait problemes, c'etait ma meilleure presentation.</p></div>
+
+</section>
+
+
+<section class="panel" id="growth">
+    <button class="back" onclick="goHome()">Retourne</button>
+    <div class="kicker" style="margin-top:30px"></div>
+    <h2>Mes progress</h2>
+
+    <!-- MY PARAGRAPH -->
+    <div class="content">
+        <p>La meilleure chose que j'ai fait cette annee etait le passe compose. L'annee dernere, j'etais tres mal en passe compose, mais cette annee, je me suis meilleur en le utilisant. Aussi, nous avons appris le imparfait et je suis bon avec sa aussi. L'annee derniere, je ne connaissais pas beaucoup l'imparfait. Je suis content de mes progress cette annee.</p>
+    </div>
+
+    <!-- MY REFLECTION -->
+    <div class="reflection">
+        <p></p>
+    </div>
+</section>
+
+<section class="panel" id="favorite">
+    <button class="back" onclick="goHome()">Retourne</button>
+    <div class="kicker" style="margin-top:30px"></div>
+    <h2>Mes progress</h2>
+
+    <!-- MY PARAGRAPH -->
+    <div class="content">
+        <p>
+            "Bonjour et bienvenue rapportage de Colin et Ibrahim. Aujourd'hui, nous allons parler de la maladie appelle Covid-19 et des impact sur les communautés. Nous allons entendre beaucoup de gens parler de leur expérience. 
+            
+            
+            
+            Bonjour. Je m’appelle Bart et je vais vous parler de mon expérience pendant la pandémie.
+            Quand la pandémie a commencé, ma vie a beaucoup changé. Mon école a fermé et j’ai dû rester à la maison. Je ne pouvais plus voir mes amis comme avant. Je devais étudier sur Internet et passer beaucoup de temps à la maison.
+            En premier, j’avais peur parce que je ne savais pas combien de temps la pandémie rester. Ma famille et moi faisions attention pour rester en bonne santé. Nous portions des masques. La pandémie était une période difficile pour beaucoup de personnes et pour ma famille. Merci.
+            
+            
+            
+            Le gouvernement avait déjà fermé les écoles avant que les élèves commencent à étudier sur Internet.
+            Pour beaucoup d'élèves, l’école en sur l’internet était une nouvelle expérience. Ils devaient utiliser des ordinateurs pour faire leurs cours et communiquer avec leurs professeurs.
+            
+            
+            
+            
+            Nous vous faisons un reportage sur les personnes qui étaient mortes pendant la pandémie. 7 millions de personnes sont mortes et 14 millions sont tombés malades en America. Depuis que la pandémie avait commencé, beaucoup de personnes ne travaillaient pas normalement. Les gens devaient porter des masques avant de sortir de la maison. Aussi,les gens avaient quitté le pays avant que la maladie a tombe pleu mal. 
+            
+            En conclusion, le COVID-19 a eu un impact important sur les communautés.
+            Nous avons parlé des expériences des personnes, des écoles, des masques, des médecins et du nombre de décès.
+            
+            
+             Au revoir!"
+            
+            
+            
+            
+            
+            </p>
+    </div>
+
+    <!-- MY REFLECTION -->
+    <div class="reflection">
+        <p><p></p><p>Mon Refleche: C'etait mon projet prefere parce que Colin et moi, nous avons beaucoup travaille. Aussi, ce projet etait amusant mais aussi serieuse. J'aime etre creative et ce projet aide a etre creative moi parce que j'ai utilise beaucoup de notes et images pour Canva. Je suis content d'avoir travaille avec Colin et j'aimerais le prochain temps.</p>
+    </div>
+</section>
+
+<section class="panel" id="article">
+    <button class="back" onclick="goHome()">Retourne</button>
+    <div class="kicker" style="margin-top:30px"></div>
+    <h2>Mes progres</h2>
+
+    <!-- MY PARAGRAPH -->
+    <div class="content">
+        <p>Mon sujet est la nature en ville. J'ai choisi ce sujet parce que Colin et Moi, nous p est importante pour les personnes et les villes. Mon article s'appelle "Le confinement, revelateur de l'attrait de la nature en ville". L'auteur est Lise Bourdeau-Lepage et l'article est de 2020.
+            <p>L'article parle de la nature dans les villes. Pendant le confinement, les personnes ont vu plus de nature, comme les arbres, les plantes et les animaux. La nature aide les personnes aime la vie. L'auteur explique que les villes ont besoin de plus d'arbres et de plants. J'aime ce sujet parce que je pense que la nature est tres importante et Covid-19 etais mal.</p> </p>
+    </div>
+
+    <!-- MY REFLECTION -->
+    <div class="reflection">
+        <p>Summary: The article "Le confinement, révélateur de l’attrait de la nature en ville" is about the importance of nature during covid. The author explains how the COVID-19 pandemic helped people notice the nature around them. During this time, people noticed more  animals and plants and green spaces.
+            <p>The article talks about 10,976 people in France. Many people said that having access to outdoor spaces helped their health during lockdown. The author also explains that cities have problems like  air pollution and not enough green spaces. She believes that cities should add more plants, trees, and green areas to help people and the environment. The main idea is that nature is important for healthy and happy people.</p> </p>
+    </div>
+</section>
+
+
+</main>
+
+<script>
+function openPart(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body></html>
